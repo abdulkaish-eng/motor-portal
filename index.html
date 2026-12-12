@@ -1,1 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Motor Insurance Pro Portal + AI</title>
+  <style>
+    :root {
+      --primary: #2563eb; --primary-dark: #1e3a8a; --accent: #10b981;
+      --bg: #f1f5f9; --card: #ffffff; --card-sub: #f8fafc;
+      --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
+      --green-bg: #dcfce7; --green-text: #166534;
+      --red-bg: #fee2e2; --red-text: #991b1b;
+      --yellow-bg: #fef9c3; --yellow-text: #854d0e;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+    body.dark {
+      --bg: #0b1120; --card: #111827; --card-sub: #1e293b;
+      --text: #f1f5f9; --muted: #94a3b8; --border: #334155;
+      --green-bg: #064e3b; --green-text: #6ee7b7;
+      --red-bg: #7f1d1d; --red-text: #fca5a5;
+      --yellow-bg: #713f12; --yellow-text: #fde047;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; transition: background 0.2s, color 0.2s; }
+
+    header {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0f172a 100%);
+      color: #fff; padding: 14px 22px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18); position: sticky; top: 0; z-index: 50;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    header h1 { margin: 0; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .sub-badge { font-size: 0.76rem; opacity: 0.85; display: block; }
+    .meta-info { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn { border: none; border-radius: 8px; padding: 8px 13px; font-size: 0.82rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: transform 0.1s, opacity 0.15s; }
+    .btn:active { transform: scale(0.97); }
+    .btn-refresh { background: #10b981; color: #fff; }
+    .btn-theme { background: rgba(255,255,255,0.16); color: #fff; }
+    .btn-copy { background: var(--primary); color: #fff; padding: 4px 10px; font-size: 0.75rem; }
+
+    .container { max-width: 1400px; margin: 18px auto; padding: 0 16px 90px; }
+
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 13px 16px; box-shadow: var(--shadow); cursor: pointer; transition: transform 0.15s, border-color 0.15s;
+    }
+    .stat-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .stat-num { font-size: 1.35rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;
+      background: var(--card); padding: 10px; border-radius: 12px;
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+    }
+    .tab-btn {
+      background: var(--card-sub); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 13px; border-radius: 8px; cursor: pointer; font-size: 0.82rem; font-weight: 600; transition: all 0.15s;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 2px 8px rgba(37,99,235,0.3); }
+
+    .panel { display: none; background: var(--card); border-radius: 14px; padding: 18px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .panel.active { display: block; }
+
+    .controls-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px;
+      margin-bottom: 18px; background: var(--card-sub); padding: 15px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.03em; }
+    select, input[type="text"] {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 0.9rem; background: var(--card); color: var(--text); outline: none;
+    }
+    select:focus, input[type="text"]:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+
+    .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .info-box { border: 1px solid var(--border); border-radius: 10px; padding: 13px; background: var(--card-sub); }
+    .info-box.full { grid-column: 1 / -1; }
+    .info-title { font-size: 0.74rem; text-transform: uppercase; font-weight: 700; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .info-val { font-size: 0.94rem; white-space: pre-wrap; word-break: break-word; }
+
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .badge-green { background: var(--green-bg); color: var(--green-text); }
+    .badge-red { background: var(--red-bg); color: var(--red-text); }
+    .badge-yellow { background: var(--yellow-bg); color: var(--yellow-text); }
+
+    .table-wrap { overflow-x: auto; max-height: 68vh; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; white-space: pre-wrap; }
+    th { background: var(--primary-dark); color: #fff; position: sticky; top: 0; z-index: 2; }
+    tr:nth-child(even) td { background: var(--card-sub); }
+    td.cell-yes { background: var(--green-bg) !important; color: var(--green-text); font-weight: 700; }
+    td.cell-no { background: var(--red-bg) !important; color: var(--red-text); font-weight: 700; }
+
+    .search-bar { margin-bottom: 12px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .search-bar input { max-width: 440px; }
+    .count-pill { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .update-card { border-left: 4px solid var(--primary); background: var(--card-sub); padding: 13px 15px; border-radius: 8px; margin-bottom: 10px; border: 1px solid var(--border); border-left-width: 4px; border-left-color: var(--primary); }
+    .update-date { font-size: 0.78rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .update-text { white-space: pre-wrap; font-size: 0.9rem; }
+    a.map-link { color: #3b82f6; font-weight: 600; text-decoration: none; }
+    a.map-link:hover { text-decoration: underline; }
+    .note-banner { background: var(--yellow-bg); color: var(--yellow-text); border: 1px solid var(--border); padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; font-size: 0.86rem; font-weight: 600; }
+    #loading-msg { text-align: center; padding: 50px; font-weight: 700; color: var(--primary); }
+
+    /* AI Chat Bot */
+    #bot-fab {
+      position: fixed; bottom: 22px; right: 22px; z-index: 999;
+      background: linear-gradient(135deg, #2563eb, #1e3a8a); color: #fff;
+      border: none; border-radius: 999px; padding: 14px 22px; font-size: 0.95rem; font-weight: 700;
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.45); cursor: pointer; display: flex; align-items: center; gap: 8px;
+    }
+    #bot-fab:hover { transform: translateY(-2px); }
+    #bot-window {
+      position: fixed; bottom: 84px; right: 22px; width: 430px; max-width: calc(100vw - 24px);
+      height: 590px; max-height: calc(100vh - 105px); background: var(--card); border-radius: 16px;
+      box-shadow: 0 16px 45px rgba(0,0,0,0.3); border: 1px solid var(--border);
+      display: none; flex-direction: column; z-index: 1000; overflow: hidden;
+    }
+    #bot-window.open { display: flex; }
+    .bot-header {
+      background: linear-gradient(135deg, #2563eb, #0f172a); color: #fff;
+      padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; gap: 8px;
+    }
+    .ai-pill { font-size: 0.68rem; background: #10b981; padding: 2px 7px; border-radius: 999px; margin-left: 6px; font-weight: 700; }
+    .bot-hdr-actions { display: flex; align-items: center; gap: 6px; }
+    .bot-mini-btn { background: rgba(255,255,255,0.2); border: none; color: #fff; border-radius: 6px; padding: 4px 8px; font-size: 0.74rem; font-weight: 600; cursor: pointer; }
+    .bot-mini-btn.active { background: #10b981; }
+    .bot-close { background: none; border: none; color: #fff; font-size: 1.4rem; cursor: pointer; line-height: 1; }
+    .bot-messages { flex: 1; padding: 13px; overflow-y: auto; background: var(--bg); display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 92%; padding: 10px 13px; border-radius: 12px; font-size: 0.87rem; line-height: 1.5; white-space: pre-wrap; }
+    .msg.user { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 3px; }
+    .msg.bot { align-self: flex-start; background: var(--card); border: 1px solid var(--border); border-bottom-left-radius: 3px; }
+    .bot-card { background: var(--card-sub); border: 1px solid var(--border); border-radius: 8px; padding: 9px; margin-top: 8px; font-size: 0.8rem; white-space: pre-wrap; }
+    .bot-speak-row { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
+    .btn-speak { background: rgba(37,99,235,0.12); color: var(--primary); border: none; border-radius: 6px; padding: 4px 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+    .bot-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip { background: rgba(37,99,235,0.12); color: var(--primary); border: none; border-radius: 999px; padding: 5px 10px; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+    .bot-status { font-size: 0.76rem; color: var(--accent); padding: 4px 12px; font-weight: 600; display: none; background: var(--card-sub); border-top: 1px solid var(--border); }
+    .bot-input-row { display: flex; gap: 6px; padding: 10px; border-top: 1px solid var(--border); background: var(--card); align-items: center; }
+    .bot-input-row input { flex: 1; padding: 9px 13px; border: 1px solid var(--border); border-radius: 999px; font-size: 0.87rem; background: var(--card-sub); color: var(--text); outline: none; }
+    .bot-mic {
+      background: var(--card-sub); color: var(--text); border: 1px solid var(--border); border-radius: 50%;
+      width: 38px; height: 38px; font-size: 1.05rem; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .bot-mic.listening { background: #ef4444; color: #fff; border-color: #ef4444; animation: pulse 1s infinite; }
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+    .bot-send { background: var(--primary); color: #fff; border: none; border-radius: 999px; padding: 9px 16px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-icon">🛡️</div>
+    <div>
+      <h1>Motor Insurance Pro Portal</h1>
+      <span class="sub-badge" id="sync-badge">Connecting...</span>
+    </div>
+  </div>
+  <div class="meta-info">
+    <button class="btn btn-theme" onclick="toggleTheme()" id="btn-theme">🌙 Dark</button>
+    <button id="btn-sync" class="btn btn-refresh" onclick="loadData()">🔄 Refresh Data</button>
+  </div>
+</header>
+
+<div class="container">
+  <div id="loading-msg">Latest Google Sheet data load ho raha hai...</div>
+
+  <div id="app-body" style="display:none;">
+    <div class="stats-row" id="stats-row"></div>
+    <div class="tabs" id="tabs-nav"></div>
+
+    <div id="tab-dashboard" class="panel active">
+      <div class="controls-grid">
+        <div><label for="endo-insurer">Insurer Select Karein</label><select id="endo-insurer" onchange="onInsurerChange()"></select></div>
+        <div><label for="endo-req">Requirement Select Karein</label><select id="endo-req" onchange="renderEndorsementCard()"></select></div>
+        <div><label for="endo-search">Keyword Search (All Insurers)</label><input type="text" id="endo-search" placeholder="e.g., CNG, Ownership, GST, Cancellation..." oninput="renderEndorsementSearch()" /></div>
+      </div>
+      <div id="endo-result"></div>
+      <div id="endo-search-results" style="margin-top:14px;"></div>
+    </div>
+
+    <div id="tab-chassis" class="panel">
+      <div class="controls-grid">
+        <div><label for="chassis-make">Vehicle Make</label><select id="chassis-make" onchange="onMakeChange()"></select></div>
+        <div><label for="chassis-model">Model &amp; Variant</label><select id="chassis-model" onchange="renderChassisResult()"></select></div>
+        <div><label for="chassis-search">Quick Search (Make / Model)</label><input type="text" id="chassis-search" placeholder="e.g., Creta, Swift, Nexon..." oninput="renderChassisSearch()" /></div>
+      </div>
+      <div id="chassis-result"></div>
+    </div>
+
+    <div id="tab-updates" class="panel">
+      <div class="search-bar"><input type="text" id="updates-search" placeholder="Updates me search karein..." oninput="renderUpdates()" /><span id="updates-count" class="count-pill"></span></div>
+      <div id="updates-list"></div>
+    </div>
+
+    <div id="tab-garages" class="panel">
+      <div class="search-bar"><input type="text" id="garage-search" placeholder="City, Pincode, Garage ya RM Name search karein..." oninput="renderGarages()" /><span id="garage-count" class="count-pill"></span></div>
+      <div class="table-wrap"><table id="garage-table"><thead></thead><tbody></tbody></table></div>
+    </div>
+
+    <div id="tab-generic" class="panel">
+      <div class="search-bar"><input type="text" id="generic-search" placeholder="Table me search karein..." oninput="filterGenericTable()" /><span id="generic-count" class="count-pill"></span></div>
+      <div id="generic-notes"></div>
+      <div class="table-wrap" id="generic-table-wrap"></div>
+    </div>
+  </div>
+</div>
+
+<!-- AI Voice Bot -->
+<button id="bot-fab" onclick="toggleBot()">✨ Ask AI Assistant</button>
+<div id="bot-window">
+  <div class="bot-header">
+    <div>🤖 Motor AI <span class="ai-pill" id="ai-mode-badge">Gemini AI</span></div>
+    <div class="bot-hdr-actions">
+      <button id="btn-autospeak" class="bot-mini-btn active" onclick="toggleAutoSpeak()">🔊 Voice: ON</button>
+      <button class="bot-mini-btn" onclick="stopSpeaking()">⏹ Stop</button>
+      <button class="bot-close" onclick="toggleBot()">&times;</button>
+    </div>
+  </div>
+  <div class="bot-messages" id="bot-messages">
+    <div class="msg bot">Namaste! Main aapka Motor AI Assistant hu. Mujhse koi bhi sawal Hinglish me likh kar ya 🎤 Mic dabakar bol kar poochhein — main bilkul insaan ki tarah samjhaunga aur bol kar sunaunga!
+      <div class="bot-chips">
+        <button class="chip" onclick="askSample('Agar Kotak policy kal start ho rahi hai to aaj cancel ho jayegi?')">Kotak kal start cancellation?</button>
+        <button class="chip" onclick="askSample('Swift ka chassis number kahan hota hai?')">Swift chassis location</button>
+        <button class="chip" onclick="askSample('Latest updates kya aaye hain?')">Latest updates</button>
+        <button class="chip" onclick="askSample('Jaipur me ADP garage kaun sa hai?')">Jaipur ADP garage</button>
+      </div>
+    </div>
+  </div>
+  <div class="bot-status" id="bot-status"></div>
+  <div class="bot-input-row">
+    <button id="btn-mic" class="bot-mic" title="Bol kar poochein" onclick="startVoiceInput()">🎤</button>
+    <input type="text" id="bot-input" placeholder="Koi bhi sawal poochein..." onkeydown="if(event.key==='Enter') sendBotQuery(false)" />
+    <button class="bot-send" onclick="sendBotQuery(false)">Send</button>
+  </div>
+</div>
+
+<script>
 const AI_WORKER_URL = "https://motor-ai.abdulkaish.workers.dev";
+
+let APP_DATA = null;
+let AUTO_SPEAK = true;
+let CHAT_HISTORY = [];
+
+const GENERIC_SHEETS = [
+  { key: "Insurer Wise Guide", label: "📘 Insurer Guide" },
+  { key: "Planwise details", label: "📦 Planwise Details" },
+  { key: "Add-Ons", label: "➕ Add-Ons" },
+  { key: "Monthly Mode Plans", label: "📅 Monthly Plans" },
+  { key: "New Compulsory Deductible", label: "🛡️ Deductible" },
+  { key: "Preissuance Auto-Refund", label: "💸 Auto-Refund" },
+  { key: "Usefull Links", label: "🔗 Useful Links" },
+  { key: "Insurer Wise KYC Docs", label: "🪪 KYC Docs" }
+];
+
+function escapeHtml(str) {
+  if (str === null || str === undefined) return "";
+  return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+
+function toggleTheme() {
+  const isDark = document.body.classList.toggle("dark");
+  document.getElementById("btn-theme").textContent = isDark ? "☀️ Light" : "🌙 Dark";
+  localStorage.setItem("portal_theme", isDark ? "dark" : "light");
+}
+if (localStorage.getItem("portal_theme") === "dark") {
+  document.body.classList.add("dark");
+  document.getElementById("btn-theme").textContent = "☀️ Light";
+}
+
+async function loadData() {
+  const btn = document.getElementById("btn-sync");
+  btn.textContent = "⏳ Loading...";
+  try {
+    const res = await fetch("./data.json?v=" + Date.now());
+    if (!res.ok) throw new Error("Data file abhi sync nahi hui hai.");
+    APP_DATA = await res.json();
+    document.getElementById("loading-msg").style.display = "none";
+    document.getElementById("app-body").style.display = "block";
+    document.getElementById("sync-badge").textContent = (APP_DATA.lastUpdated ? APP_DATA.lastUpdated + " • " : "") + "Synced: " + APP_DATA.syncedAt;
+    const workerReady = AI_WORKER_URL && !AI_WORKER_URL.includes("YAHAN_");
+    document.getElementById("ai-mode-badge").textContent = workerReady ? "Gemini AI" : "Smart Mode";
+    renderStats();
+    buildTabs();
+    initEndorsements();
+    initChassis();
+    renderUpdates();
+    renderGarages();
+    switchTab("dashboard");
+  } catch (err) {
+    document.getElementById("loading-msg").textContent = "Error: " + err.message;
+  } finally {
+    btn.textContent = "🔄 Refresh Data";
+  }
+}
+
+function renderStats() {
+  const insCount = new Set(APP_DATA.endorsements.map(x => x.insurer)).size;
+  document.getElementById("stats-row").innerHTML = `
+    <div class="stat-card" onclick="switchTab('dashboard')"><div class="stat-num">${insCount} Insurers</div><div class="stat-lbl">${APP_DATA.endorsements.length} Endorsement Rules</div></div>
+    <div class="stat-card" onclick="switchTab('chassis')"><div class="stat-num">${APP_DATA.chassis.length} Models</div><div class="stat-lbl">Chassis No. Locations</div></div>
+    <div class="stat-card" onclick="switchTab('garages')"><div class="stat-num">${APP_DATA.garages.rows.length} Garages</div><div class="stat-lbl">ADP Garage Network</div></div>
+    <div class="stat-card" onclick="switchTab('updates')"><div class="stat-num">${APP_DATA.updates.length} Updates</div><div class="stat-lbl">Latest Process Changes</div></div>
+  `;
+}
+
+function buildTabs() {
+  const nav = document.getElementById("tabs-nav");
+  nav.innerHTML = "";
+  [
+    { id: "dashboard", label: "📋 Endorsements" },
+    { id: "chassis", label: "🚗 Chassis Locator" },
+    { id: "updates", label: "📢 Updates" },
+    { id: "garages", label: "🔧 ADP Garages" }
+  ].forEach(t => {
+    const b = document.createElement("button"); b.className = "tab-btn"; b.textContent = t.label; b.dataset.tabId = t.id; b.onclick = () => switchTab(t.id); nav.appendChild(b);
+  });
+  GENERIC_SHEETS.forEach(s => {
+    if (!APP_DATA.generic[s.key]) return;
+    const b = document.createElement("button"); b.className = "tab-btn"; b.textContent = s.label; b.dataset.tabId = "generic:" + s.key; b.onclick = () => switchTab("generic:" + s.key); nav.appendChild(b);
+  });
+}
+
+function switchTab(id) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tabId === id));
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  if (id.startsWith("generic:")) {
+    document.getElementById("tab-generic").classList.add("active");
+    document.getElementById("generic-search").value = "";
+    renderGenericSheet(id.slice(8));
+  } else {
+    document.getElementById("tab-" + id).classList.add("active");
+  }
+}
+
+function initEndorsements() {
+  const insurers = [...new Set(APP_DATA.endorsements.map(x => x.insurer))];
+  document.getElementById("endo-insurer").innerHTML = insurers.map(i => `<option value="${escapeHtml(i)}">${escapeHtml(i)}</option>`).join("");
+  onInsurerChange();
+}
+
+function onInsurerChange() {
+  const ins = document.getElementById("endo-insurer").value;
+  const reqs = APP_DATA.endorsements.filter(x => x.insurer === ins).map(x => x.requirement);
+  document.getElementById("endo-req").innerHTML = reqs.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join("");
+  renderEndorsementCard();
+}
+
+function getTypeBadge(val) {
+  const v = (val || "").toLowerCase();
+  if (v.includes("not possible")) return `<span class="badge badge-red">${escapeHtml(val)}</span>`;
+  if (v.includes("financial") && !v.includes("non")) return `<span class="badge badge-yellow">${escapeHtml(val)}</span>`;
+  if (val) return `<span class="badge badge-green">${escapeHtml(val)}</span>`;
+  return "-";
+}
+
+function renderEndorsementCard() {
+  const ins = document.getElementById("endo-insurer").value, req = document.getElementById("endo-req").value;
+  const item = APP_DATA.endorsements.find(x => x.insurer === ins && x.requirement === req);
+  const box = document.getElementById("endo-result");
+  if (!item) { box.innerHTML = ""; return; }
+  box.innerHTML = `<div class="result-grid">
+    <div class="info-box"><div class="info-title">Endorsement Type</div><div class="info-val">${getTypeBadge(item.type)}</div></div>
+    <div class="info-box"><div class="info-title">TAT</div><div class="info-val">${escapeHtml(item.tat || "-")}</div></div>
+    <div class="info-box"><div class="info-title">Charges / Deduction</div><div class="info-val">${escapeHtml(item.charges || "-")}</div></div>
+    <div class="info-box"><div class="info-title">Inspection</div><div class="info-val">${escapeHtml(item.inspection || "-")}</div></div>
+    <div class="info-box full"><div class="info-title">Documents or Any Other Requirement</div><div class="info-val">${escapeHtml(item.docs || "-")}</div></div>
+    ${item.exception ? `<div class="info-box full" style="background:var(--yellow-bg);"><div class="info-title" style="color:var(--yellow-text);">Any Exception</div><div class="info-val">${escapeHtml(item.exception)}</div></div>` : ""}
+    ${item.declaration ? `<div class="info-box full"><div class="info-title"><span>Declaration Format</span><button class="btn btn-copy" onclick="copyText(this)">Copy Declaration</button></div><div class="info-val decl-text">${escapeHtml(item.declaration)}</div></div>` : ""}
+  </div>`;
+}
+
+function copyText(btn) {
+  const txt = btn.closest(".info-box").querySelector(".decl-text").textContent;
+  navigator.clipboard.writeText(txt).then(() => { const o = btn.textContent; btn.textContent = "Copied!"; setTimeout(() => btn.textContent = o, 1500); });
+}
+
+function renderEndorsementSearch() {
+  const q = document.getElementById("endo-search").value.trim().toLowerCase(), out = document.getElementById("endo-search-results");
+  if (!q) { out.innerHTML = ""; return; }
+  const matches = APP_DATA.endorsements.filter(x => x.insurer.toLowerCase().includes(q) || x.requirement.toLowerCase().includes(q) || x.docs.toLowerCase().includes(q) || x.exception.toLowerCase().includes(q)).slice(0, 80);
+  if (!matches.length) { out.innerHTML = `<p style="color:var(--muted);">Koi match nahi mila.</p>`; return; }
+  out.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Insurer</th><th>Requirement</th><th>Type</th><th>Documents</th><th>Charges</th><th>Inspection</th></tr></thead><tbody>${matches.map(m => `<tr><td><strong>${escapeHtml(m.insurer)}</strong></td><td>${escapeHtml(m.requirement)}</td><td>${getTypeBadge(m.type)}</td><td>${escapeHtml(m.docs)}</td><td>${escapeHtml(m.charges)}</td><td>${escapeHtml(m.inspection)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+function initChassis() {
+  const makes = [...new Set(APP_DATA.chassis.map(x => x.make))];
+  document.getElementById("chassis-make").innerHTML = makes.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
+  onMakeChange();
+}
+
+function onMakeChange() {
+  const make = document.getElementById("chassis-make").value;
+  const models = APP_DATA.chassis.filter(x => x.make === make).map(x => x.model);
+  document.getElementById("chassis-model").innerHTML = models.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
+  renderChassisResult();
+}
+
+function renderChassisResult() {
+  const make = document.getElementById("chassis-make").value, model = document.getElementById("chassis-model").value;
+  const item = APP_DATA.chassis.find(x => x.make === make && x.model === model);
+  const box = document.getElementById("chassis-result");
+  if (!item) { box.innerHTML = ""; return; }
+  box.innerHTML = `<div class="result-grid"><div class="info-box"><div class="info-title">Location 1</div><div class="info-val">${escapeHtml(item.loc1)}</div></div><div class="info-box"><div class="info-title">Location 2</div><div class="info-val">${escapeHtml(item.loc2)}</div></div><div class="info-box"><div class="info-title">Location 3</div><div class="info-val">${escapeHtml(item.loc3)}</div></div></div>`;
+}
+
+function renderChassisSearch() {
+  const q = document.getElementById("chassis-search").value.trim().toLowerCase();
+  if (!q) { renderChassisResult(); return; }
+  const matches = APP_DATA.chassis.filter(x => x.make.toLowerCase().includes(q) || x.model.toLowerCase().includes(q));
+  document.getElementById("chassis-result").innerHTML = `<div class="table-wrap"><table><thead><tr><th>Make</th><th>Model</th><th>Location 1</th><th>Location 2</th><th>Location 3</th></tr></thead><tbody>${matches.map(m => `<tr><td>${escapeHtml(m.make)}</td><td><strong>${escapeHtml(m.model)}</strong></td><td>${escapeHtml(m.loc1)}</td><td>${escapeHtml(m.loc2)}</td><td>${escapeHtml(m.loc3)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+function renderUpdates() {
+  const q = document.getElementById("updates-search").value.trim().toLowerCase();
+  const list = APP_DATA.updates.filter(u => !q || u.date.toLowerCase().includes(q) || u.desc.toLowerCase().includes(q));
+  document.getElementById("updates-count").textContent = `${list.length} updates`;
+  document.getElementById("updates-list").innerHTML = list.map(u => `<div class="update-card"><div class="update-date">${escapeHtml(u.date)}</div><div class="update-text">${escapeHtml(u.desc)}</div></div>`).join("");
+}
+
+function renderGarages() {
+  const q = document.getElementById("garage-search").value.trim().toLowerCase();
+  const headers = APP_DATA.garages.headers, rows = APP_DATA.garages.rows.filter(r => !q || r.some(c => c.text.toLowerCase().includes(q)));
+  document.getElementById("garage-count").textContent = `${rows.length} garages`;
+  document.querySelector("#garage-table thead").innerHTML = `<tr>${headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr>`;
+  document.querySelector("#garage-table tbody").innerHTML = rows.map(r => `<tr>${r.map(c => {
+    const val = c.link || (c.text.startsWith("http") ? c.text : "");
+    return val ? `<td><a class="map-link" href="${escapeHtml(val)}" target="_blank" rel="noopener">📍 Map Link</a></td>` : `<td>${escapeHtml(c.text)}</td>`;
+  }).join("")}</tr>`).join("");
+}
+
+function renderGenericSheet(sheetKey) {
+  const grid = APP_DATA.generic[sheetKey];
+  if (!grid) return;
+  const notesDiv = document.getElementById("generic-notes"); notesDiv.innerHTML = "";
+  const skip = new Set(), spanMap = {};
+  (grid.merges || []).forEach(m => {
+    const rowspan = m.e.r - m.s.r + 1, colspan = m.e.c - m.s.c + 1;
+    spanMap[`${m.s.r},${m.s.c}`] = { rowspan, colspan };
+    for (let r = m.s.r; r <= m.e.r; r++) for (let c = m.s.c; c <= m.e.c; c++) if (r !== m.s.r || c !== m.s.c) skip.add(`${r},${c}`);
+  });
+  let html = `<table id="generic-table">`, rowCount = 0;
+  grid.rows.forEach((rowObj, idx) => {
+    const r = rowObj.origRow;
+    if (sheetKey === "Insurer Wise Guide" && r >= 24) {
+      const noteText = rowObj.cells.map(x => x.text).filter(Boolean).join(" ");
+      if (noteText) notesDiv.innerHTML += `<div class="note-banner">${escapeHtml(noteText)}</div>`;
+      return;
+    }
+    const isHeader = idx === 0, tag = isHeader ? "th" : "td";
+    if (!isHeader) rowCount++;
+    html += `<tr class="${isHeader ? "hdr-row" : "data-row"}">`;
+    rowObj.cells.forEach((cell, cIdx) => {
+      const c = (grid.startCol || 0) + cIdx;
+      if (skip.has(`${r},${c}`)) return;
+      const sp = spanMap[`${r},${c}`];
+      const attrs = sp ? `${sp.rowspan > 1 ? ` rowspan="${sp.rowspan}"` : ""}${sp.colspan > 1 ? ` colspan="${sp.colspan}"` : ""}` : "";
+      let cls = "";
+      if (!isHeader) { const lower = cell.text.toLowerCase(); if (lower === "yes") cls = ` class="cell-yes"`; else if (lower === "no") cls = ` class="cell-no"`; }
+      const url = cell.link || (cell.text.startsWith("http") ? cell.text : "");
+      const inner = url ? `<a class="map-link" href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(cell.text || "Open Link")}</a>` : escapeHtml(cell.text);
+      html += `<${tag}${attrs}${cls}>${inner}</${tag}>`;
+    });
+    html += `</tr>`;
+  });
+  html += `</table>`;
+  document.getElementById("generic-table-wrap").innerHTML = html;
+  document.getElementById("generic-count").textContent = `${rowCount} rows`;
+}
+
+function filterGenericTable() {
+  const q = document.getElementById("generic-search").value.trim().toLowerCase();
+  const rows = document.querySelectorAll("#generic-table tr.data-row");
+  let visible = 0;
+  rows.forEach(tr => { const show = !q || tr.textContent.toLowerCase().includes(q); tr.style.display = show ? "" : "none"; if (show) visible++; });
+  document.getElementById("generic-count").textContent = `${visible} rows`;
+}
+
+function toggleBot() { document.getElementById("bot-window").classList.toggle("open"); }
+function toggleAutoSpeak() {
+  AUTO_SPEAK = !AUTO_SPEAK;
+  const b = document.getElementById("btn-autospeak");
+  b.textContent = AUTO_SPEAK ? "🔊 Voice: ON" : "🔇 Voice: OFF";
+  b.classList.toggle("active", AUTO_SPEAK);
+  if (!AUTO_SPEAK) stopSpeaking();
+}
+function stopSpeaking() { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }
+
+function pickIndianVoice() {
+  const voices = window.speechSynthesis.getVoices();
+  return (
+    voices.find(v => /neerja|heera|raveena|priya|google.*india|google.*hindi/i.test(v.name)) ||
+    voices.find(v => v.lang && (v.lang.toLowerCase() === "en-in" || v.lang.toLowerCase() === "hi-in")) ||
+    voices[0] || null
+  );
+}
+
+function speakText(text) {
+  if (!("speechSynthesis" in window) || !text) return;
+  window.speechSynthesis.cancel();
+  const clean = String(text).replace(/https?:\/\/\S+/g, "link").replace(/[*_#`|]/g, " ").replace(/\s+/g, " ").trim();
+  const u = new SpeechSynthesisUtterance(clean);
+  const v = pickIndianVoice();
+  if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = "en-IN"; }
+  u.rate = 0.98;
+  u.pitch = 1.02;
+  window.speechSynthesis.speak(u);
+}
+
+function setStatus(msg) {
+  const el = document.getElementById("bot-status");
+  el.style.display = msg ? "block" : "none";
+  el.textContent = msg || "";
+}
+
+function startVoiceInput() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { appendBotMsg("Aapke browser me Mic support nahi hai, type karke poochein.", null, false); return; }
+  stopSpeaking();
+  const btn = document.getElementById("btn-mic");
+  const rec = new SR();
+  rec.lang = "en-IN";
+  rec.interimResults = false;
+  btn.classList.add("listening");
+  setStatus("🎤 Sun raha hu... apna sawal bolein");
+  rec.onresult = e => {
+    document.getElementById("bot-input").value = e.results[0][0].transcript;
+    setStatus("");
+    sendBotQuery(true);
+  };
+  rec.onerror = () => { btn.classList.remove("listening"); setStatus(""); };
+  rec.onend = () => { btn.classList.remove("listening"); setStatus(""); };
+  rec.start();
+}
+
+function askSample(q) { document.getElementById("bot-input").value = q; sendBotQuery(false); }
+
+function appendUserMsg(text) {
+  const box = document.getElementById("bot-messages");
+  const div = document.createElement("div"); div.className = "msg user"; div.textContent = text;
+  box.appendChild(div); box.scrollTop = box.scrollHeight;
+}
+
+function appendBotMsg(text, cardHtml, forceSpeak) {
+  const box = document.getElementById("bot-messages");
+  const div = document.createElement("div"); div.className = "msg bot";
+  const safeSpeak = encodeURIComponent(text);
+  div.innerHTML = escapeHtml(text) + (cardHtml || "") +
+    `<div class="bot-speak-row"><button class="btn-speak" onclick="speakText(decodeURIComponent('${safeSpeak}'))">🔊 Suno</button></div>`;
+  box.appendChild(div); box.scrollTop = box.scrollHeight;
+  if (AUTO_SPEAK || forceSpeak) speakText(text);
+}
+
+const STOP_WORDS = new Set(["kya","hai","he","ka","ki","ke","ko","me","mein","se","par","pe","chahiye","hota","hoti","batao","bata","please","pls","sir","bhai","yaar","what","is","are","how","for","the","in","of","to","and","or","milega","karna","kaise","kahan","details","lagta","lagega","hoga","hogi","krna","kal","aaj","ho","jayegi","jayega","agar"]);
+
+function buildRAGContext(rawQuery) {
+  const fullQuery = (CHAT_HISTORY.slice(-2).map(h => h.text).join(" ") + " " + rawQuery).toLowerCase();
+  const tokens = fullQuery.replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(w => w.length > 1 && !STOP_WORDS.has(w));
+  const chunks = [];
+
+  const endoHits = APP_DATA.endorsements.map(item => {
+    let sc = 0;
+    const hay = (item.insurer + " " + item.requirement + " " + item.docs + " " + item.exception).toLowerCase();
+    tokens.forEach(t => {
+      if (item.insurer.toLowerCase().includes(t)) sc += 10;
+      if (item.requirement.toLowerCase().includes(t)) sc += 6;
+      if (hay.includes(t)) sc += 2;
+    });
+    return { item, sc };
+  }).filter(x => x.sc > 0).sort((a,b) => b.sc - a.sc).slice(0, 8);
+
+  if (endoHits.length) {
+    chunks.push("ENDORSEMENTS:\n" + endoHits.map(({item}) =>
+      `[${item.insurer} | ${item.requirement}] Type: ${item.type} | TAT: ${item.tat} | Charges: ${item.charges} | Inspection: ${item.inspection} | Docs: ${item.docs} | Exception: ${item.exception}`
+    ).join("\n"));
+  }
+
+  const chHits = APP_DATA.chassis.filter(c => tokens.some(t => (c.make + " " + c.model).toLowerCase().includes(t))).slice(0, 6);
+  if (chHits.length) {
+    chunks.push("CHASSIS LOCATIONS:\n" + chHits.map(c => `${c.make} ${c.model}: Loc1=${c.loc1}, Loc2=${c.loc2}, Loc3=${c.loc3}`).join("\n"));
+  }
+
+  const gHits = APP_DATA.garages.rows.filter(r => tokens.some(t => r.map(c => c.text).join(" ").toLowerCase().includes(t))).slice(0, 6);
+  if (gHits.length) {
+    chunks.push("ADP GARAGES:\n" + gHits.map(r => `${r[1]?.text} | ${r[2]?.text} | ${r[3]?.text} (${r[4]?.text}) | RM: ${r[7]?.text} | Map: ${r[6]?.link || r[6]?.text}`).join("\n"));
+  }
+
+  const uHits = (fullQuery.includes("update") || fullQuery.includes("latest")
+    ? APP_DATA.updates.slice(0, 5)
+    : APP_DATA.updates.filter(u => tokens.some(t => (u.date + " " + u.desc).toLowerCase().includes(t))).slice(0, 4));
+  if (uHits.length) {
+    chunks.push("UPDATES:\n" + uHits.map(u => `${u.date}: ${u.desc}`).join("\n"));
+  }
+
+  const genHits = [];
+  Object.keys(APP_DATA.generic).forEach(name => {
+    const g = APP_DATA.generic[name];
+    if (!g || !g.rows.length) return;
+    const hdr = g.rows[0].cells.map(c => c.text).join(" | ");
+    g.rows.slice(1).forEach(r => {
+      const txt = r.cells.map(c => c.text + (c.link ? " (" + c.link + ")" : "")).filter(Boolean).join(" | ");
+      let sc = 0;
+      tokens.forEach(t => { if ((name + " " + txt).toLowerCase().includes(t)) sc++; });
+      if (sc >= 1) genHits.push({ name, hdr, txt, sc });
+    });
+  });
+  genHits.sort((a,b) => b.sc - a.sc);
+  if (genHits.length) {
+    chunks.push("OTHER GUIDES:\n" + genHits.slice(0, 6).map(x => `[${x.name} | Headers: ${x.hdr}] ${x.txt}`).join("\n"));
+  }
+
+  return { contextText: chunks.join("\n\n").slice(0, 12000), topEndo: endoHits[0]?.item, topGarage: gHits[0] };
+}
+
+function localFallbackAnswer(rawQuery, rag) {
+  if (rag.topEndo) {
+    const i = rag.topEndo;
+    return `${i.insurer} me ${i.requirement} (${i.type || "Process"}): TAT ${i.tat || "-"}, Charges: ${i.charges || "-"}, Inspection: ${i.inspection || "-"}. Docs: ${i.docs || "-"}${i.exception ? ". Exception: " + i.exception : ""}`;
+  }
+  if (rag.topGarage) {
+    const g = rag.topGarage;
+    return `${g[1]?.text} (${g[3]?.text} - ${g[4]?.text}), Address: ${g[2]?.text}, RM: ${g[7]?.text}`;
+  }
+  return "Sheet me is sawal ka exact data nahi mila. Kripya Insurer ka naam aur kaam thoda clear likhein.";
+}
+
+async function sendBotQuery(fromVoice) {
+  const inp = document.getElementById("bot-input");
+  const raw = inp.value.trim();
+  if (!raw) return;
+  appendUserMsg(raw);
+  inp.value = "";
+
+  if (!APP_DATA) { appendBotMsg("Data abhi load ho raha hai, 2 second wait karein.", null, fromVoice); return; }
+
+  const rag = buildRAGContext(raw);
+  const hasWorker = AI_WORKER_URL && !AI_WORKER_URL.includes("YAHAN_");
+
+  let extraCard = "";
+  if (rag.topGarage) {
+    const map = rag.topGarage[6]?.link || (rag.topGarage[6]?.text?.startsWith("http") ? rag.topGarage[6].text : "");
+    if (map) extraCard = `<div class="bot-card"><a class="map-link" href="${escapeHtml(map)}" target="_blank">📍 ${escapeHtml(rag.topGarage[1]?.text || "Garage")} Google Map Open Karein</a></div>`;
+  }
+
+  if (hasWorker) {
+    setStatus("✨ Gemini AI soch raha hai...");
+    try {
+      const res = await fetch(AI_WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question: raw,
+          context: rag.contextText || "No direct match found in sheet.",
+          history: CHAT_HISTORY
+        })
+      });
+      const json = await res.json();
+      setStatus("");
+      if (res.ok && json.answer) {
+        CHAT_HISTORY.push({ role: "user", text: raw }, { role: "model", text: json.answer });
+        appendBotMsg(json.answer, extraCard, fromVoice);
+        return;
+      }
+    } catch (e) {
+      setStatus("");
+    }
+  }
+
+  const fb = localFallbackAnswer(raw, rag);
+  CHAT_HISTORY.push({ role: "user", text: raw }, { role: "model", text: fb });
+  appendBotMsg(fb, extraCard, fromVoice);
+}
+
+window.addEventListener("DOMContentLoaded", loadData);
+</script>
+</body>
+</html>
