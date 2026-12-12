@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Motor Insurance Support Portal</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Motor Insurance Support Portal + Hinglish Voice Bot</title>
   <style>
     :root {
       --primary: #1f4e78; --bg: #f1f5f9; --card: #ffffff; --text: #0f172a;
@@ -19,7 +20,7 @@
     .btn-refresh { background: #10b981; color: #fff; }
     .btn-refresh:hover { background: #059669; }
     .btn-copy { background: var(--primary); color: #fff; padding: 4px 10px; font-size: 0.76rem; }
-    .container { max-width: 1380px; margin: 16px auto; padding: 0 14px; }
+    .container { max-width: 1380px; margin: 16px auto; padding: 0 14px 85px; }
     .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; background: var(--card); padding: 10px; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
     .tab-btn { background: #f8fafc; border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 7px; cursor: pointer; font-size: 0.83rem; font-weight: 600; }
     .tab-btn:hover { background: #e2e8f0; }
@@ -55,6 +56,55 @@
     a.map-link:hover { text-decoration: underline; }
     .note-banner { background: #fef9c3; border: 1px solid #fde047; padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; font-size: 0.86rem; }
     #loading-msg { text-align: center; padding: 40px; font-weight: 600; color: var(--primary); }
+
+    /* Bot Widget */
+    #bot-fab {
+      position: fixed; bottom: 20px; right: 20px; z-index: 999;
+      background: linear-gradient(135deg, #1a41fe, var(--primary)); color: #fff;
+      border: none; border-radius: 999px; padding: 13px 20px; font-size: 0.95rem; font-weight: 700;
+      box-shadow: 0 6px 20px rgba(26, 65, 254, 0.35); cursor: pointer; display: flex; align-items: center; gap: 8px;
+    }
+    #bot-fab:hover { transform: translateY(-2px); }
+    #bot-window {
+      position: fixed; bottom: 80px; right: 20px; width: 420px; max-width: calc(100vw - 24px);
+      height: 570px; max-height: calc(100vh - 105px); background: #fff; border-radius: 14px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.22); border: 1px solid var(--border);
+      display: none; flex-direction: column; z-index: 1000; overflow: hidden;
+    }
+    #bot-window.open { display: flex; }
+    .bot-header {
+      background: linear-gradient(135deg, #1a41fe, var(--primary)); color: #fff;
+      padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; gap: 8px;
+    }
+    .bot-hdr-actions { display: flex; align-items: center; gap: 6px; }
+    .bot-mini-btn {
+      background: rgba(255,255,255,0.2); border: none; color: #fff; border-radius: 6px;
+      padding: 4px 8px; font-size: 0.74rem; font-weight: 600; cursor: pointer;
+    }
+    .bot-mini-btn.active { background: #10b981; }
+    .bot-close { background: none; border: none; color: #fff; font-size: 1.35rem; cursor: pointer; line-height: 1; padding: 0 4px; }
+    .bot-messages { flex: 1; padding: 12px; overflow-y: auto; background: #f8fafc; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 94%; padding: 10px 12px; border-radius: 10px; font-size: 0.85rem; line-height: 1.48; }
+    .msg.user { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 2px; }
+    .msg.bot { align-self: flex-start; background: #fff; border: 1px solid #e2e8f0; border-bottom-left-radius: 2px; width: 100%; }
+    .bot-summary { color: #0f172a; margin-bottom: 6px; }
+    .bot-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px; margin-top: 7px; font-size: 0.81rem; white-space: pre-wrap; }
+    .bot-card strong { color: var(--primary); }
+    .bot-speak-row { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .btn-speak { background: #e0f2fe; color: #0369a1; border: none; border-radius: 6px; padding: 4px 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+    .btn-speak:hover { background: #bae6fd; }
+    .bot-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip { background: #e0f2fe; color: #0369a1; border: none; border-radius: 999px; padding: 5px 10px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+    .chip:hover { background: #bae6fd; }
+    .bot-input-row { display: flex; gap: 6px; padding: 10px; border-top: 1px solid #e2e8f0; background: #fff; align-items: center; }
+    .bot-input-row input { flex: 1; padding: 9px 12px; border: 1px solid var(--border); border-radius: 999px; font-size: 0.86rem; outline: none; }
+    .bot-mic {
+      background: #f1f5f9; color: #0f172a; border: 1px solid var(--border); border-radius: 50%;
+      width: 38px; height: 38px; font-size: 1.05rem; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .bot-mic.listening { background: #ef4444; color: #fff; border-color: #ef4444; animation: pulse 1s infinite; }
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+    .bot-send { background: #1a41fe; color: #fff; border: none; border-radius: 999px; padding: 9px 15px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -110,8 +160,39 @@
   </div>
 </div>
 
+<!-- Floating Hinglish Voice Bot -->
+<button id="bot-fab" onclick="toggleBot()">💬 Ask Support Bot</button>
+<div id="bot-window">
+  <div class="bot-header">
+    <span>🤖 Motor Support Bot</span>
+    <div class="bot-hdr-actions">
+      <button id="btn-autospeak" class="bot-mini-btn active" onclick="toggleAutoSpeak()">🔊 Auto-Bol: ON</button>
+      <button class="bot-mini-btn" onclick="stopSpeaking()">⏹ Stop</button>
+      <button class="bot-close" onclick="toggleBot()">&times;</button>
+    </div>
+  </div>
+  <div class="bot-messages" id="bot-messages">
+    <div class="msg bot">
+      Namaste! Mujhse likh kar ya <strong>🎤 Mic</strong> dabakar bol kar koi bhi sawal poochhein — main aapko <strong>Hinglish me samjhaunga</strong> aur <strong>bol kar bhi sunaunga</strong>!
+      <div class="bot-chips">
+        <button class="chip" onclick="askSample('Kotak post issuance cancellation kya hai')">Kotak cancellation</button>
+        <button class="chip" onclick="askSample('Swift chassis number kahan hota hai')">Swift chassis</button>
+        <button class="chip" onclick="askSample('Latest updates kya hai')">Latest updates</button>
+        <button class="chip" onclick="askSample('Jaipur ADP garage batao')">Jaipur garage</button>
+      </div>
+    </div>
+  </div>
+  <div class="bot-input-row">
+    <button id="btn-mic" class="bot-mic" title="Bol kar poochein" onclick="startVoiceInput()">🎤</button>
+    <input type="text" id="bot-input" placeholder="Likh kar ya 🎤 bol kar poochein..." onkeydown="if(event.key==='Enter') sendBotQuery(false)" />
+    <button class="bot-send" onclick="sendBotQuery(false)">Send</button>
+  </div>
+</div>
+
 <script>
 let APP_DATA = null;
+let AUTO_SPEAK = true;
+
 const GENERIC_SHEETS = [
   { key: "Insurer Wise Guide", label: "Insurer Wise Guide" },
   { key: "Planwise details", label: "Planwise Details" },
@@ -217,6 +298,11 @@ function copyText(btn) {
   navigator.clipboard.writeText(txt).then(() => { const o = btn.textContent; btn.textContent = "Copied!"; setTimeout(() => btn.textContent = o, 1500); });
 }
 
+function copyBotDecl(btn) {
+  const txt = decodeURIComponent(btn.dataset.decl || "");
+  navigator.clipboard.writeText(txt).then(() => { const o = btn.textContent; btn.textContent = "Copied!"; setTimeout(() => btn.textContent = o, 1500); });
+}
+
 function renderEndorsementSearch() {
   const q = document.getElementById("endo-search").value.trim().toLowerCase(), out = document.getElementById("endo-search-results");
   if (!q) { out.innerHTML = ""; return; }
@@ -316,6 +402,245 @@ function filterGenericTable() {
   let visible = 0;
   rows.forEach(tr => { const show = !q || tr.textContent.toLowerCase().includes(q); tr.style.display = show ? "" : "none"; if (show) visible++; });
   document.getElementById("generic-count").textContent = `${visible} rows`;
+}
+
+/* --- Hinglish Voice Support Bot --- */
+function toggleBot() {
+  document.getElementById("bot-window").classList.toggle("open");
+}
+
+function toggleAutoSpeak() {
+  AUTO_SPEAK = !AUTO_SPEAK;
+  const b = document.getElementById("btn-autospeak");
+  b.textContent = AUTO_SPEAK ? "🔊 Auto-Bol: ON" : "🔇 Auto-Bol: OFF";
+  b.classList.toggle("active", AUTO_SPEAK);
+  if (!AUTO_SPEAK) stopSpeaking();
+}
+
+function stopSpeaking() {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+}
+
+function speakText(text) {
+  if (!("speechSynthesis" in window) || !text) return;
+  window.speechSynthesis.cancel();
+  const clean = String(text).replace(/https?:\/\/\S+/g, "").replace(/[*_#`]/g, "").replace(/\n+/g, ". ");
+  const u = new SpeechSynthesisUtterance(clean);
+  const voices = window.speechSynthesis.getVoices();
+  const inVoice = voices.find(v => v.lang && (v.lang.toLowerCase() === "en-in" || v.lang.toLowerCase() === "hi-in"));
+  if (inVoice) u.voice = inVoice;
+  u.lang = inVoice ? inVoice.lang : "en-IN";
+  u.rate = 0.98;
+  window.speechSynthesis.speak(u);
+}
+
+function startVoiceInput() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    appendBotReply("Aapke browser me Mic support nahi hai, kripya type karke poochein.", "", false);
+    return;
+  }
+  stopSpeaking();
+  const btn = document.getElementById("btn-mic");
+  const rec = new SR();
+  rec.lang = "en-IN";
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+  btn.classList.add("listening");
+  rec.onresult = function(e) {
+    const spoken = e.results[0][0].transcript;
+    document.getElementById("bot-input").value = spoken;
+    sendBotQuery(true);
+  };
+  rec.onerror = function() {
+    btn.classList.remove("listening");
+  };
+  rec.onend = function() {
+    btn.classList.remove("listening");
+  };
+  rec.start();
+}
+
+function askSample(q) {
+  document.getElementById("bot-input").value = q;
+  sendBotQuery(false);
+}
+
+function appendUserMsg(text) {
+  const box = document.getElementById("bot-messages");
+  const div = document.createElement("div");
+  div.className = "msg user";
+  div.textContent = text;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function appendBotReply(htmlBody, speakSummary, forceSpeak) {
+  const box = document.getElementById("bot-messages");
+  const div = document.createElement("div");
+  div.className = "msg bot";
+  const safeSpeak = encodeURIComponent(speakSummary || "");
+  div.innerHTML = htmlBody + (speakSummary ? `<div class="bot-speak-row"><button class="btn-speak" onclick="speakText(decodeURIComponent('${safeSpeak}'))">🔊 Suno (Speak)</button></div>` : "");
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+  if ((AUTO_SPEAK || forceSpeak) && speakSummary) {
+    speakText(speakSummary);
+  }
+}
+
+const STOP_WORDS = new Set(["kya","hai","he","ka","ki","ke","ko","me","mein","se","par","pe","chahiye","hota","hoti","batao","bata","please","pls","sir","bhai","yaar","what","is","are","how","for","the","in","of","to","and","or","milega","karna","kaise","kahan","location","details","number","no","lagta","lagega","hoga","hogi","krna"]);
+
+function explainEndorsementHinglish(item) {
+  const t = (item.type || "").toLowerCase();
+  let line = "";
+  if (t.includes("not possible")) {
+    line = `${item.insurer} me ${item.requirement} possible nahi hai.`;
+  } else {
+    line = `${item.insurer} me ${item.requirement} ho jayega${item.type ? ` (${item.type})` : ""}.`;
+    if (item.tat) line += ` Isme TAT ${item.tat} ka lagta hai.`;
+    if (item.charges) {
+      const ch = item.charges.toLowerCase();
+      line += (ch === "no" || ch === "nil") ? ` Koi extra charge ya deduction nahi hai.` : ` Charges/Deduction: ${item.charges}.`;
+    }
+    if (item.inspection) {
+      const ins = item.inspection.toLowerCase();
+      line += (ins === "no") ? ` Inspection ki zarurat nahi hai.` : ` Inspection: ${item.inspection}.`;
+    }
+  }
+  if (item.docs) line += ` Documents me ye chahiye: ${item.docs.replace(/\n+/g, ", ")}.`;
+  if (item.exception) line += ` Khaas dhyan rakhein: ${item.exception.replace(/\n+/g, ", ")}.`;
+  return line;
+}
+
+function sendBotQuery(fromVoice) {
+  const inp = document.getElementById("bot-input");
+  const raw = inp.value.trim();
+  if (!raw) return;
+  appendUserMsg(raw);
+  inp.value = "";
+
+  if (!APP_DATA) {
+    const msg = "Data abhi load nahi hua hai, kripya thoda wait karein.";
+    appendBotReply(msg, msg, fromVoice);
+    return;
+  }
+
+  const qLower = raw.toLowerCase();
+
+  // Greeting
+  if (/^(hi|hello|hey|namaste|hlo|kaise ho|help)\b/.test(qLower) && qLower.split(/\s+/).length <= 3) {
+    const msg = "Namaste! Main aapki motor insurance sheet se sawalon ke jawab de sakta hu. Jaise: Kotak cancellation, Swift chassis, Jaipur garage ya latest updates poochhein.";
+    appendBotReply(`<div class="bot-summary">${escapeHtml(msg)}</div>`, msg, fromVoice);
+    return;
+  }
+
+  const tokens = qLower.replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(w => w.length > 1 && !STOP_WORDS.has(w));
+
+  // 1. Chassis intent
+  if (qLower.includes("chassis") || qLower.includes("chasis") || qLower.includes("vin")) {
+    const cTokens = tokens.filter(t => !["chassis","chasis","vin"].includes(t));
+    const hits = APP_DATA.chassis.filter(c => {
+      const hay = (c.make + " " + c.model).toLowerCase();
+      return cTokens.length ? cTokens.every(t => hay.includes(t)) : false;
+    }).slice(0, 4);
+    if (hits.length) {
+      const first = hits[0];
+      const speak = `${first.make} ${first.model} ka chassis number pehli location ${first.loc1} par milta hai${first.loc2 && first.loc2 !== "-" ? `, aur dusri location ${first.loc2} par` : ""}.`;
+      const summaryHtml = `<div class="bot-summary"><strong>${escapeHtml(first.make)} ${escapeHtml(first.model)}</strong> ka chassis number in jagahon par milega:</div>`;
+      const cards = hits.map(h => `<div class="bot-card"><strong>${escapeHtml(h.make)} - ${escapeHtml(h.model)}</strong>\nLocation 1: ${escapeHtml(h.loc1)}\nLocation 2: ${escapeHtml(h.loc2)}\nLocation 3: ${escapeHtml(h.loc3)}</div>`).join("");
+      appendBotReply(summaryHtml + cards, speak, fromVoice);
+      return;
+    }
+  }
+
+  // 2. Garage intent
+  if (qLower.includes("garage") || qLower.includes("workshop") || qLower.includes("adp") || /\b\d{6}\b/.test(qLower)) {
+    const gTokens = tokens.filter(t => !["garage","garages","workshop","adp"].includes(t));
+    const hits = APP_DATA.garages.rows.filter(r => {
+      const hay = r.map(c => c.text).join(" ").toLowerCase();
+      return gTokens.length ? gTokens.every(t => hay.includes(t)) : false;
+    }).slice(0, 4);
+    if (hits.length) {
+      const f = hits[0];
+      const speak = `${f[3]?.text || ""} me ${f[1]?.text || ""} ADP garage hai, address hai ${f[2]?.text || ""}, aur RM ka naam ${f[7]?.text || ""} hai.`;
+      const summaryHtml = `<div class="bot-summary">Aapke search ke liye <strong>${hits.length} ADP garage</strong> mile hain:</div>`;
+      const cards = hits.map(r => {
+        const name = r[1]?.text || "", addr = r[2]?.text || "", city = r[3]?.text || "", pin = r[4]?.text || "", rm = r[7]?.text || "";
+        const map = r[6]?.link || (r[6]?.text?.startsWith("http") ? r[6].text : "");
+        return `<div class="bot-card"><strong>${escapeHtml(name)}</strong>\n${escapeHtml(addr)} (${escapeHtml(city)} - ${escapeHtml(pin)})\nRM: ${escapeHtml(rm)}${map ? `\n<a class="map-link" href="${escapeHtml(map)}" target="_blank">📍 Open Google Map</a>` : ""}</div>`;
+      }).join("");
+      appendBotReply(summaryHtml + cards, speak, fromVoice);
+      return;
+    }
+  }
+
+  // 3. Updates intent
+  if (qLower.includes("update") || qLower.includes("latest") || qLower.includes("news")) {
+    const uTokens = tokens.filter(t => !["update","updates","latest","news"].includes(t));
+    const hits = (uTokens.length ? APP_DATA.updates.filter(u => uTokens.some(t => (u.date + " " + u.desc).toLowerCase().includes(t))) : APP_DATA.updates).slice(0, 3);
+    if (hits.length) {
+      const speak = `Sabse naya update ${hits[0].date} ka hai: ${hits[0].desc}`;
+      const summaryHtml = `<div class="bot-summary">Ye rahe sabse <strong>latest updates</strong>:</div>`;
+      const cards = hits.map(u => `<div class="bot-card"><strong>${escapeHtml(u.date)}</strong>\n${escapeHtml(u.desc)}</div>`).join("");
+      appendBotReply(summaryHtml + cards, speak, fromVoice);
+      return;
+    }
+  }
+
+  // 4. Endorsements scoring
+  const scoredEndo = APP_DATA.endorsements.map(item => {
+    let score = 0;
+    const ins = item.insurer.toLowerCase();
+    const req = item.requirement.toLowerCase();
+    const rest = (item.docs + " " + item.type + " " + item.exception + " " + item.charges).toLowerCase();
+    tokens.forEach(t => {
+      if (ins.includes(t)) score += 10;
+      if (req.includes(t)) score += 6;
+      if (rest.includes(t)) score += 2;
+    });
+    return { item, score };
+  }).filter(x => x.score >= 6).sort((a, b) => b.score - a.score).slice(0, 3);
+
+  if (scoredEndo.length) {
+    const top = scoredEndo[0].item;
+    const hinglishText = explainEndorsementHinglish(top);
+    const summaryHtml = `<div class="bot-summary">${escapeHtml(hinglishText)}</div>`;
+    const cards = scoredEndo.map(({ item }) => {
+      const declBtn = item.declaration ? `\n<button class="btn btn-copy" style="margin-top:6px;" data-decl="${encodeURIComponent(item.declaration)}" onclick="copyBotDecl(this)">Copy Declaration</button>` : "";
+      return `<div class="bot-card"><strong>${escapeHtml(item.insurer)} — ${escapeHtml(item.requirement)}</strong>\nType: ${escapeHtml(item.type || "-")} | TAT: ${escapeHtml(item.tat || "-")}\nCharges: ${escapeHtml(item.charges || "-")} | Inspection: ${escapeHtml(item.inspection || "-")}\n\n<strong>Docs:</strong> ${escapeHtml(item.docs || "-")}${item.exception ? `\n\n<strong>Exception:</strong> ${escapeHtml(item.exception)}` : ""}${declBtn}</div>`;
+    }).join("");
+    appendBotReply(summaryHtml + cards, hinglishText, fromVoice);
+    return;
+  }
+
+  // 5. Fallback across Generic Sheets
+  const genericHits = [];
+  Object.keys(APP_DATA.generic).forEach(sheetName => {
+    const grid = APP_DATA.generic[sheetName];
+    if (!grid || !grid.rows.length) return;
+    const hdrs = grid.rows[0].cells.map(c => c.text);
+    grid.rows.slice(1).forEach(r => {
+      const txt = r.cells.map(c => c.text).filter(Boolean).join(" ");
+      let sc = 0;
+      tokens.forEach(t => { if (txt.toLowerCase().includes(t)) sc++; });
+      if (sc > 0 && sc >= Math.min(tokens.length, 2)) {
+        const pretty = r.cells.map((c, idx) => c.text ? `${hdrs[idx] ? hdrs[idx] + ": " : ""}${c.text}` : "").filter(Boolean).join("\n");
+        genericHits.push({ sheetName, pretty, sc });
+      }
+    });
+  });
+  genericHits.sort((a, b) => b.sc - a.sc);
+
+  if (genericHits.length) {
+    const topHits = genericHits.slice(0, 3);
+    const speak = `${topHits[0].sheetName} sheet me ye jankari mili hai: ${topHits[0].pretty}`;
+    const cards = topHits.map(h => `<div class="bot-card"><strong>[${escapeHtml(h.sheetName)}]</strong>\n${escapeHtml(h.pretty)}</div>`).join("");
+    appendBotReply(`<div class="bot-summary">Portal ki sheet se ye jankari mili hai:</div>` + cards, speak, fromVoice);
+    return;
+  }
+
+  const noMatch = "Maaf kijiye bhai, is sawal ka exact match nahi mila. Kripya Insurer ka naam aur kaam clear bolein ya likhein, jaise: Tata ownership transfer, ya Baleno chassis.";
+  appendBotReply(escapeHtml(noMatch), noMatch, fromVoice);
 }
 
 window.addEventListener("DOMContentLoaded", loadData);
