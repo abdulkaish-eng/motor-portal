@@ -1,1 +1,45 @@
+const GITHUB_TOKEN = 'YAHAN_GITHUB_TOKEN_DALEIN';
+const GITHUB_REPO  = 'YOUR_GITHUB_USERNAME/motor-portal'; // e.g., rahul123/motor-portal
 
+function syncToGitHub() {
+  const data = getPortalData();
+
+  // Check karein ki data sach me badla hai ya nahi (faltu commits se bachne ke liye)
+  const checkCopy = Object.assign({}, data, { syncedAt: '' });
+  const hash = Utilities.base64Encode(
+    Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, JSON.stringify(checkCopy), Utilities.Charset.UTF_8)
+  );
+  const props = PropertiesService.getScriptProperties();
+  if (props.getProperty('LAST_HASH') === hash) return;
+
+  const apiUrl = 'https://api.github.com/repos/' + GITHUB_REPO + '/contents/data.json';
+  const headers = {
+    Authorization: 'Bearer ' + GITHUB_TOKEN,
+    Accept: 'application/vnd.github+json'
+  };
+
+  // Purani file ka SHA nikalna (agar pehle se maujood ho)
+  let sha = null;
+  const getRes = UrlFetchApp.fetch(apiUrl, { method: 'get', headers: headers, muteHttpExceptions: true });
+  if (getRes.getResponseCode() === 200) {
+    sha = JSON.parse(getRes.getContentText()).sha;
+  }
+
+  const jsonStr = JSON.stringify(data);
+  const payload = {
+    message: 'Auto sync from Google Sheet',
+    content: Utilities.base64Encode(jsonStr, Utilities.Charset.UTF_8)
+  };
+  if (sha) payload.sha = sha;
+
+  const putRes = UrlFetchApp.fetch(apiUrl, {
+    method: 'put',
+    contentType: 'application/json',
+    headers: headers,
+    payload: JSON.stringify(payload)
+  });
+
+  if (putRes.getResponseCode() === 200 || putRes.getResponseCode() === 201) {
+    props.setProperty('LAST_HASH', hash);
+  }
+}
